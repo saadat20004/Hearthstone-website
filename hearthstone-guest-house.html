@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthstone Guest House — Hendersonville, North Carolina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --olive:#454E38;
+  --olive-deep:#31392A;
+  --olive-soft:#68704F;
+  --beige:#DED2B4;
+  --beige-soft:#EAE0C8;
+  --cream:#F8F3E8;
+  --charcoal:#292620;
+  --charcoal-soft:#4A4740;
+  --white:#FFFFFF;
+  --brass:#A9834E;
+  --brass-light:#CBA96F;
+  --line:rgba(41,38,32,0.12);
+  --line-soft:rgba(41,38,32,0.08);
+  --shadow:0 18px 40px rgba(41,38,32,0.10);
+  --shadow-sm:0 8px 20px rgba(41,38,32,0.08);
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--charcoal);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0;color:var(--charcoal);letter-spacing:-0.01em;}
+p{margin:0;line-height:1.7;}
+button{font-family:var(--sans);cursor:pointer;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--brass);font-weight:600;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--brass);display:inline-block;}
+.serif-italic{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--brass);}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 28px;border-radius:100px;font-size:14.5px;font-weight:600;
+  border:1px solid transparent;transition:all 0.25s ease;white-space:nowrap;
+  letter-spacing:0.01em;
+}
+.btn-primary{background:var(--olive);color:var(--cream);}
+.btn-primary:hover{background:var(--olive-deep);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--charcoal);border-color:var(--line);}
+.btn-outline:hover{border-color:var(--charcoal);background:var(--white);}
+.btn-light{background:var(--cream);color:var(--olive-deep);}
+.btn-light:hover{background:var(--white);}
+.btn-block{width:100%;}
+
+/* ============ TOP UTILITY BAR ============ */
+.topbar{
+  background:var(--olive-deep);color:var(--beige-soft);font-size:12.5px;
+  padding:9px 0;letter-spacing:0.02em;
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.topbar-right{display:flex;gap:22px;align-items:center;}
+.topbar a{opacity:0.92;}
+.topbar a:hover{opacity:1;text-decoration:underline;}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:100;background:rgba(248,243,232,0.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.nav.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(41,38,32,0.05);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo-mark{width:38px;height:38px;flex-shrink:0;}
+.logo-text{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.1;}
+.logo-text span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-top:2px;}
+.nav-links{display:flex;gap:34px;align-items:center;}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--charcoal-soft);transition:color 0.2s;}
+.nav-links a:hover{color:var(--olive);}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-phone{font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;}
+.burger{display:none;background:none;border:none;padding:6px;}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:76px 0 0;}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+.hero-copy h1{font-size:clamp(38px,4.6vw,60px);line-height:1.06;margin:20px 0 22px;}
+.hero-copy p.lead{font-size:17.5px;color:var(--charcoal-soft);max-width:480px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:22px;}
+.hero-stat{padding-right:28px;margin-right:28px;border-right:1px solid var(--line);}
+.hero-stat:last-child{border-right:none;margin-right:0;padding-right:0;}
+.hero-stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;}
+.hero-stat span{font-size:12.5px;color:var(--charcoal-soft);}
+.hero-visual{position:relative;}
+.hero-panel{
+  border-radius:var(--radius-lg);overflow:hidden;position:relative;
+  aspect-ratio:4/5;box-shadow:var(--shadow);
+}
+.hero-panel .caption{
+  position:absolute;bottom:0;left:0;right:0;padding:20px 22px;
+  background:linear-gradient(0deg, rgba(41,38,32,0.55), transparent);
+  color:var(--white);font-size:13px;
+}
+.hero-panel .caption b{font-family:var(--serif);font-weight:500;font-size:15px;display:block;font-style:italic;}
+.hero-badge{
+  position:absolute;left:-30px;bottom:36px;background:var(--white);border-radius:16px;
+  box-shadow:var(--shadow-sm);padding:16px 20px;display:flex;align-items:center;gap:12px;
+  border:1px solid var(--line-soft);
+}
+.hero-badge .stars{color:var(--brass);font-size:13px;letter-spacing:2px;}
+.hero-badge b{font-family:var(--serif);font-size:18px;font-weight:500;}
+.hero-badge span{display:block;font-size:11.5px;color:var(--charcoal-soft);}
+
+/* ============ DUOTONE PANELS (illustration system) ============ */
+.panel{
+  position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(155deg, var(--p1) 0%, var(--p2) 100%);
+}
+.panel svg{width:46%;height:46%;stroke:var(--brass-light);opacity:0.92;}
+.panel::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 15% 0%, rgba(255,255,255,0.10), transparent 55%);
+}
+.p-olive{--p1:#4C5540;--p2:#31392A;}
+.p-beige{--p1:#E9DFC5;--p2:#D2C4A2;}
+.p-charcoal{--p1:#3B382F;--p2:#242119;}
+.p-brass{--p1:#B99C6C;--p2:#8F7248;}
+
+/* real photography */
+.photo{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ============ SECTION SCAFFOLDING ============ */
+section{padding:104px 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(28px,3.2vw,40px);margin-top:16px;}
+.section-head p{color:var(--charcoal-soft);font-size:16px;margin-top:16px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head.center .eyebrow{justify-content:center;}
+.section-head.center .eyebrow::before{display:none;}
+
+/* ============ WELCOME ============ */
+.welcome{background:var(--white);}
+.welcome .wrap{display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:center;}
+.welcome-panel{aspect-ratio:5/6;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+.welcome-copy p.lede{font-size:20px;font-family:var(--serif);font-style:italic;color:var(--olive-deep);line-height:1.5;margin:18px 0 24px;}
+.welcome-copy p.body{color:var(--charcoal-soft);font-size:15.5px;margin-bottom:16px;}
+.signature{display:flex;gap:16px;align-items:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--line);}
+.signature-mark{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--olive);}
+.signature div span{display:block;font-size:12.5px;color:var(--charcoal-soft);}
+.signature div b{font-weight:600;font-size:14.5px;}
+
+/* ============ BOOK DIRECT — signature reservation strip ============ */
+.book-direct{background:var(--olive-deep);color:var(--beige-soft);position:relative;}
+.book-direct .section-head h2{color:var(--cream);}
+.book-direct .section-head p{color:rgba(234,224,200,0.75);}
+.ticket{
+  display:grid;grid-template-columns:1.3fr auto 1fr;
+  background:var(--cream);border-radius:20px;overflow:hidden;color:var(--charcoal);
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+}
+.ticket-main{padding:44px 44px 44px 48px;}
+.ticket-main .kicker{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:14px;}
+.ticket-main h3{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:22px;}
+.ticket-list{display:grid;gap:14px;}
+.ticket-list li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--charcoal-soft);}
+.ticket-list li svg{flex-shrink:0;width:18px;height:18px;stroke:var(--olive);margin-top:1px;}
+.ticket-divider{
+  position:relative;background-image:radial-gradient(circle, var(--olive-deep) 3px, transparent 3.5px);
+  background-size:100% 22px;background-position:center;width:1px;
+}
+.ticket-divider::before,.ticket-divider::after{
+  content:"";position:absolute;width:26px;height:26px;background:var(--olive-deep);border-radius:50%;left:50%;transform:translateX(-50%);
+}
+.ticket-divider::before{top:-13px;}
+.ticket-divider::after{bottom:-13px;}
+.ticket-side{padding:44px 44px 44px 40px;display:flex;flex-direction:column;justify-content:center;}
+.ticket-side .kicker{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--charcoal-soft);font-weight:700;margin-bottom:14px;}
+.ticket-side ul{display:grid;gap:12px;margin:0 0 26px;padding:0;}
+.ticket-side li{list-style:none;font-size:14px;color:var(--charcoal-soft);display:flex;gap:10px;align-items:flex-start;}
+.ticket-side li svg{width:16px;height:16px;stroke:#B08A6A;flex-shrink:0;margin-top:2px;}
+
+/* ============ ROOMS ============ */
+.rooms{background:var(--cream);}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.room-grid .room-card:nth-child(1),.room-grid .room-card:nth-child(4){grid-column:span 1;}
+.room-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line-soft);
+  transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+.room-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.room-photo{aspect-ratio:4/3;position:relative;}
+.room-tag{
+  position:absolute;top:16px;left:16px;background:rgba(248,243,232,0.94);color:var(--olive-deep);
+  font-size:11.5px;font-weight:700;letter-spacing:0.04em;padding:6px 12px;border-radius:100px;
+  text-transform:uppercase;
+}
+.room-body{padding:24px 26px 28px;}
+.room-body .room-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.room-body h3{font-size:20px;}
+.room-price{font-size:14px;color:var(--brass);font-weight:700;white-space:nowrap;}
+.room-price span{font-weight:400;color:var(--charcoal-soft);font-size:12.5px;}
+.room-meta{display:flex;gap:14px;font-size:12.5px;color:var(--charcoal-soft);margin-bottom:14px;}
+.room-meta span{display:flex;align-items:center;gap:5px;}
+.room-meta svg{width:14px;height:14px;stroke:var(--brass);}
+.room-body p{font-size:14px;color:var(--charcoal-soft);margin-bottom:18px;}
+.room-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--olive-deep);border-bottom:1px solid var(--olive-deep);padding-bottom:2px;}
+.room-link svg{width:14px;height:14px;stroke:var(--olive-deep);transition:transform 0.2s;}
+.room-card:hover .room-link svg{transform:translateX(3px);}
+
+/* ============ AMENITIES ============ */
+.amenities{background:var(--white);}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius-lg);overflow:hidden;}
+.amen-item{background:var(--white);padding:30px 24px;display:flex;flex-direction:column;gap:14px;transition:background 0.2s;}
+.amen-item:hover{background:var(--cream);}
+.amen-item svg{width:26px;height:26px;stroke:var(--olive);}
+.amen-item b{font-size:14.5px;font-weight:600;}
+.amen-item span{font-size:12.5px;color:var(--charcoal-soft);line-height:1.5;}
+
+/* ============ GALLERY ============ */
+.gallery{background:var(--cream);}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;}
+.gal-item{border-radius:var(--radius-md);overflow:hidden;position:relative;}
+.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(0,0,0,0.45), transparent 55%);}
+.gal-item .caption{
+  position:absolute;bottom:12px;left:14px;color:var(--white)!important;font-size:12.5px;z-index:1;
+  font-family:var(--serif);font-style:italic;text-shadow:0 1px 6px rgba(0,0,0,0.4);
+}
+.g1{grid-column:span 2;grid-row:span 2;}
+.g5{grid-column:span 2;}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials{background:var(--olive);color:var(--cream);}
+.testimonials .section-head h2{color:var(--cream);}
+.testimonials .section-head p{color:rgba(248,243,232,0.72);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.test-card{background:rgba(248,243,232,0.06);border:1px solid rgba(248,243,232,0.14);border-radius:var(--radius-lg);padding:30px 28px;display:flex;flex-direction:column;gap:18px;}
+.test-stars{color:var(--brass-light);font-size:13px;letter-spacing:3px;}
+.test-card p.quote{font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.6;flex-grow:1;}
+.test-who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(248,243,232,0.14);padding-top:16px;}
+.test-who b{font-size:14px;font-weight:600;}
+.test-who span{display:block;font-size:12px;color:rgba(248,243,232,0.6);}
+.test-trip{font-size:11px;background:rgba(248,243,232,0.12);padding:5px 11px;border-radius:100px;letter-spacing:0.03em;}
+
+/* ============ LOCATION ============ */
+.location{background:var(--white);}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.loc-map{aspect-ratio:4/3.1;border-radius:var(--radius-lg);position:relative;overflow:hidden;background:var(--beige-soft);}
+.loc-list{display:grid;gap:0;}
+.loc-row{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-soft);}
+.loc-row:first-child{padding-top:0;}
+.loc-row b{font-size:15px;font-weight:600;}
+.loc-row span{font-size:13px;color:var(--charcoal-soft);}
+.loc-row b.dist{font-family:var(--serif);color:var(--brass);font-weight:500;font-size:15px;}
+.loc-addr{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:14px;}
+.loc-addr svg{width:20px;height:20px;stroke:var(--olive);flex-shrink:0;margin-top:2px;}
+
+/* ============ FAQ ============ */
+.faq{background:var(--cream);}
+.faq-list{max-width:820px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;background:none;border:none;padding:24px 4px;display:flex;justify-content:space-between;
+  align-items:center;text-align:left;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--charcoal);
+}
+.faq-q svg{width:18px;height:18px;stroke:var(--olive);flex-shrink:0;transition:transform 0.3s ease;margin-left:20px;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.faq-a p{padding:0 4px 24px;color:var(--charcoal-soft);font-size:15px;max-width:640px;}
+
+/* ============ CONTACT / FORM ============ */
+.contact{background:var(--olive-deep);color:var(--cream);}
+.contact .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;}
+.contact .section-head h2{color:var(--cream);}
+.contact .section-head p{color:rgba(234,224,200,0.75);}
+.contact-info{display:grid;gap:24px;margin-top:36px;}
+.contact-info .row{display:flex;gap:14px;}
+.contact-info svg{width:20px;height:20px;stroke:var(--brass-light);flex-shrink:0;margin-top:3px;}
+.contact-info b{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px;}
+.contact-info span{font-size:13.5px;color:rgba(234,224,200,0.7);}
+.form-card{background:var(--cream);border-radius:var(--radius-lg);padding:38px;color:var(--charcoal);box-shadow:var(--shadow);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:12.5px;font-weight:600;color:var(--charcoal-soft);}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-family:var(--sans);
+  font-size:14px;background:var(--white);color:var(--charcoal);outline:none;transition:border-color 0.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--olive);}
+.field textarea{resize:vertical;min-height:90px;}
+.form-note{font-size:12px;color:var(--charcoal-soft);margin-top:14px;text-align:center;}
+.form-success{display:none;text-align:center;padding:40px 10px;}
+.form-success svg{width:44px;height:44px;stroke:var(--olive);margin:0 auto 16px;}
+.form-success h3{font-size:20px;margin-bottom:8px;}
+.form-success p{color:var(--charcoal-soft);font-size:14.5px;}
+.error-text{color:#B4472F;font-size:12px;display:none;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--charcoal);color:rgba(248,243,232,0.65);padding:64px 0 28px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px;}
+.foot-brand .logo-text{color:var(--cream);}
+.foot-brand p{font-size:13.5px;margin:18px 0 22px;max-width:280px;line-height:1.7;}
+.foot-social{display:flex;gap:12px;}
+.foot-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(248,243,232,0.2);display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.foot-social a:hover{background:var(--brass);border-color:var(--brass);}
+.foot-social svg{width:16px;height:16px;stroke:currentColor;}
+.foot-col h4{font-family:var(--sans);font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(248,243,232,0.85);margin-bottom:18px;font-weight:600;}
+.foot-col a,.foot-col p{display:block;font-size:13.5px;margin-bottom:11px;color:rgba(248,243,232,0.62);}
+.foot-col a:hover{color:var(--cream);}
+.foot-bottom{border-top:1px solid rgba(248,243,232,0.12);padding-top:26px;display:flex;justify-content:space-between;font-size:12.5px;color:rgba(248,243,232,0.45);flex-wrap:wrap;gap:10px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .nav-links{display:none;}
+  .burger{display:block;}
+  .hero .wrap{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .hero-badge{left:16px;}
+  .welcome .wrap{grid-template-columns:1fr;}
+  .room-grid{grid-template-columns:repeat(2,1fr);}
+  .amen-grid{grid-template-columns:repeat(2,1fr);}
+  .gal-grid{grid-template-columns:repeat(2,1fr);}
+  .g1{grid-column:span 2;}
+  .g5{grid-column:span 2;}
+  .test-grid{grid-template-columns:1fr;}
+  .loc-grid{grid-template-columns:1fr;}
+  .ticket{grid-template-columns:1fr;}
+  .ticket-divider{width:100%;height:1px;background-image:radial-gradient(circle, var(--olive-deep) 3px, transparent 3.5px);background-size:22px 100%;}
+  .ticket-divider::before,.ticket-divider::after{top:50%;transform:translateY(-50%);}
+  .ticket-divider::before{left:-13px;}
+  .ticket-divider::after{left:auto;right:-13px;}
+  .contact .wrap{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  section{padding:72px 0;}
+  .topbar-right{display:none;}
+  .hero-actions{flex-direction:column;}
+  .hero-actions .btn{width:100%;}
+  .room-grid{grid-template-columns:1fr;}
+  .amen-grid{grid-template-columns:1fr 1fr;}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:120px;}
+  .form-row{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .ticket-main,.ticket-side{padding:32px 26px;}
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span>Hendersonville, North Carolina · Front desk open 7am – 10pm daily</span>
+    <div class="topbar-right">
+      <a href="tel:+18285550142">(828) 555-0142</a>
+      <a href="mailto:stay@hearthstoneguesthouse.com">stay@hearthstoneguesthouse.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="wrap">
+    <a class="logo" href="javascript:void(0)" onclick="scrollToId('top')">
+      <svg class="logo-mark" viewBox="0 0 100 100" fill="none" stroke="var(--olive)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 52 L50 24 L82 52"/>
+        <path d="M26 48 V78 H74 V48"/>
+        <path d="M42 78 V56 H58 V78"/>
+      </svg>
+      <span class="logo-text">Hearthstone<span>Guest House</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="javascript:void(0)" onclick="scrollToId('rooms')">Rooms</a>
+      <a href="javascript:void(0)" onclick="scrollToId('amenities')">Amenities</a>
+      <a href="javascript:void(0)" onclick="scrollToId('gallery')">Gallery</a>
+      <a href="javascript:void(0)" onclick="scrollToId('reviews')">Reviews</a>
+      <a href="javascript:void(0)" onclick="scrollToId('location')">Location</a>
+      <a href="javascript:void(0)" onclick="scrollToId('faq')">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-phone" style="display:none" id="navPhone"><a href="tel:+18285550142">(828) 555-0142</a></span>
+      <a class="btn btn-primary" href="javascript:void(0)" onclick="scrollToId('contact')">Check availability</a>
+      <button class="burger" aria-label="Menu" id="burgerBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" style="padding-top:76px;">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Blue Ridge foothills, North Carolina</div>
+      <h1>Rest easy.<br>You're expected.</h1>
+      <p class="lead">A five-room guest house eight minutes from downtown Hendersonville — restored by hand, run by people who pick up the phone, and ready however you travel.</p>
+      <div class="hero-actions">
+        <a href="javascript:void(0)" onclick="scrollToId('contact')" class="btn btn-primary">Check availability</a>
+        <a href="tel:+18285550142" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call the house
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>4.9 / 5</b><span>from 312 stays</span></div>
+        <div class="hero-stat"><b>Since 2014</b><span>owner-operated</span></div>
+        <div class="hero-stat"><b>5 rooms</b><span>sleeps up to 18</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-panel">
+        <img class="photo" src="images/hero-porch.jpg" alt="Front porch of Hearthstone Guest House at dusk">
+        <div class="caption"><b>The front porch</b>Golden hour, most evenings</div>
+      </div>
+      <div class="hero-badge">
+        <div class="stars">★★★★★</div>
+        <div><b>4.9</b><span>312 guest reviews</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WELCOME ============ -->
+<section class="welcome">
+  <div class="wrap">
+    <div class="welcome-panel reveal">
+      <img class="photo" src="images/welcome-lounge.jpg" alt="Warm living room interior at Hearthstone Guest House">
+    </div>
+    <div class="welcome-copy reveal">
+      <div class="eyebrow">From the hosts</div>
+      <p class="lede">"We built Hearthstone to be the kind of place we'd want to stay."</p>
+      <p class="body">Quiet enough to actually rest. Warm enough to feel looked after. Run by people who answer the phone, not a call center three states away. Whether you're here for a wedding weekend, a work trip to the plant up the road, or a long-overdue getaway with the kids, there's a room built for the way you travel.</p>
+      <p class="body">Every stay starts the same way: a real person confirms your dates, tells you what to expect, and leaves the porch light on.</p>
+      <div class="signature">
+        <div class="signature-mark">HS</div>
+        <div><b>Ben &amp; Carol Whitfield</b><span>Owners, on-site since day one</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOK DIRECT — signature reservation strip ============ -->
+<section class="book-direct">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;color:var(--brass-light);"><span style="display:none"></span>Booking direct</div>
+      <h2>Skip the middleman. Book the room.</h2>
+      <p>Every booking made straight through us costs you less and gets you more than the same room through a travel site.</p>
+    </div>
+    <div class="ticket reveal">
+      <div class="ticket-main">
+        <div class="kicker">Reserve direct with Hearthstone</div>
+        <h3>What you get</h3>
+        <ul class="ticket-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Our best available rate — no third-party markup added to your total</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A direct line to the house, day or night, before and during your stay</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Early check-in or late check-out whenever we can make it work</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A local guide, welcome basket, and the room you actually picked</li>
+        </ul>
+      </div>
+      <div class="ticket-divider"></div>
+      <div class="ticket-side">
+        <div class="kicker">Through a travel site</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Booking fees and markups added on top of our rate</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Changes and questions routed through a call center, not us</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>No guarantee you'll get the specific room you wanted</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="scrollToId('contact')" class="btn btn-primary btn-block">Book direct and save</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Accommodations</div>
+      <h2>Where you'll stay</h2>
+      <p>Five rooms, each renovated for a different kind of trip — from a solo work stay to a full house buyout for the family reunion.</p>
+    </div>
+    <div class="room-grid">
+
+      <div class="room-card reveal">
+        <div class="room-photo"><img class="photo" src="images/room-orchard.webp" alt="The Orchard Room bedroom"><span class="room-tag">Best for couples</span></div>
+        <div class="room-body">
+          <div class="room-top"><h3>The Orchard Room</h3><div class="room-price">$165<span>/night</span></div></div>
+          <div class="room-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>1 queen</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Sleeps 2</span>
+          </div>
+          <p>Garden-facing with a window seat and clawfoot tub — quiet, simple, and close to the porch.</p>
+          <a class="room-link" href="javascript:void(0)" onclick="scrollToId('contact')">Check dates <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-photo"><img class="photo" src="images/room-ridge.jpg" alt="The Ridge Room bedroom"><span class="room-tag">Most requested</span></div>
+        <div class="room-body">
+          <div class="room-top"><h3>The Ridge Room</h3><div class="room-price">$185<span>/night</span></div></div>
+          <div class="room-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>1 king</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Sleeps 2</span>
+          </div>
+          <p>Second-floor mountain views and the best morning light in the house.</p>
+          <a class="room-link" href="javascript:void(0)" onclick="scrollToId('contact')">Check dates <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-photo"><img class="photo" src="images/room-loft.webp" alt="The Loft sitting area"><span class="room-tag">Best for business</span></div>
+        <div class="room-body">
+          <div class="room-top"><h3>The Loft</h3><div class="room-price">$195<span>/night</span></div></div>
+          <div class="room-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>King + daybed</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Sleeps 3</span>
+          </div>
+          <p>A real desk, fast wifi, and a door that closes — built for the working trip.</p>
+          <a class="room-link" href="javascript:void(0)" onclick="scrollToId('contact')">Check dates <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-photo"><img class="photo" src="images/room-magnolia.jpg" alt="Magnolia Suite bedroom"><span class="room-tag">Best for anniversaries</span></div>
+        <div class="room-body">
+          <div class="room-top"><h3>Magnolia Suite</h3><div class="room-price">$225<span>/night</span></div></div>
+          <div class="room-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>King + sitting room</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Sleeps 2–4</span>
+          </div>
+          <p>Our largest room, with a private sitting area and soaking tub for two.</p>
+          <a class="room-link" href="javascript:void(0)" onclick="scrollToId('contact')">Check dates <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-photo"><img class="photo" src="images/room-bunkhouse.avif" alt="The Bunkhouse common area"><span class="room-tag">Best for families</span></div>
+        <div class="room-body">
+          <div class="room-top"><h3>The Bunkhouse</h3><div class="room-price">$260<span>/night</span></div></div>
+          <div class="room-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>2 queens + twin</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Sleeps up to 6</span>
+          </div>
+          <p>Its own entrance and small kitchenette — room to spread out as a family or crew.</p>
+          <a class="room-link" href="javascript:void(0)" onclick="scrollToId('contact')">Check dates <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="room-card reveal" style="background:var(--olive-deep);color:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px;">
+        <div class="eyebrow" style="color:var(--brass-light);">For groups</div>
+        <h3 style="color:var(--cream);font-size:22px;margin:12px 0 10px;">Booking the whole house?</h3>
+        <p style="color:rgba(248,243,232,0.72);font-size:14px;margin-bottom:22px;">Reunions, retreats, and wedding parties can reserve all five rooms — sleeps up to 18 with shared common spaces.</p>
+        <a href="javascript:void(0)" onclick="scrollToId('contact')" class="btn btn-light">Ask about a full buyout</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What's included</div>
+      <h2>Everything you'd hope for, nothing you don't need</h2>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+        <b>High-speed wifi</b><span>Fiber connection throughout, including the garden</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2l-2-6-4-1-3-3H5l1 4"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        <b>Free parking</b><span>On-site, no permits or shuttle needed</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <b>Full breakfast</b><span>Included with every stay, ready by 8am</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        <b>Air conditioning</b><span>Individual climate control in every room</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.17a4 4 0 0 1 6 3.46c0 3-4 4-4 4"/><circle cx="6" cy="16" r="2"/><circle cx="18" cy="16" r="2"/><path d="M4 20c0-2 1-3 2-3s2 1 2 3M16 20c0-2 1-3 2-3s2 1 2 3"/></svg>
+        <b>Pet-friendly rooms</b><span>Two rooms welcome well-behaved dogs</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M12 12v4"/></svg>
+        <b>Fire pit &amp; porch</b><span>Shared common areas open until 11pm</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="7" cy="6.5" r=".5" fill="currentColor"/></svg>
+        <b>Work desk &amp; printer</b><span>In the Loft, plus a shared print station</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <b>Group discounts</b><span>10%+ off when booking 3 or more rooms</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9 6 9-6"/><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
+        <b>Laundry on-site</b><span>Free for stays of three nights or more</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3M16 3v3M3 9h18M4 5h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+        <b>Flexible check-in</b><span>Early arrival and late checkout by arrangement</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-4 4"/></svg>
+        <b>Near the trailheads</b><span>DuPont State Forest is a 20-minute drive</span>
+      </div>
+      <div class="amen-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <b>24-hour host contact</b><span>Ben or Carol answer, always — not a hotline</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">A look inside</div>
+      <h2>The house, room by room</h2>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-item g1"><img class="photo" src="images/gallery-porch.webp" alt="Front porch, golden hour"><span class="caption">Front porch, golden hour</span></div>
+      <div class="gal-item"><img class="photo" src="images/room-ridge.jpg" alt="The Ridge Room"><span class="caption" style="color:var(--white)">The Ridge Room</span></div>
+      <div class="gal-item"><img class="photo" src="images/gallery-breakfast.jpg" alt="A quiet corner of the house"><span class="caption" style="color:var(--white)">A quiet corner</span></div>
+      <div class="gal-item g5"><img class="photo" src="images/gallery-firepit.jpg" alt="Fire pit, most evenings"><span class="caption">Fire pit, most evenings</span></div>
+      <div class="gal-item"><img class="photo" src="images/gallery-path.png" alt="The front walk and landscaping"><span class="caption">The front walk</span></div>
+      <div class="gal-item"><img class="photo" src="images/hero-porch.jpg" alt="Hearthstone Guest House in the evening"><span class="caption" style="color:var(--white)">Evening at Hearthstone</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="color:var(--brass-light);justify-content:center;">Guest reviews</div>
+      <h2>What 312 stays have to say</h2>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="quote">"We booked the Bunkhouse for a family reunion and it fit all six of us without anyone stepping on each other. Carol had the fridge stocked before we arrived."</p>
+        <div class="test-who"><div><b>Marisol T.</b><span>Charlotte, NC</span></div><span class="test-trip">Family trip</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="quote">"The Loft has the best home office setup I've had on the road — real desk, real wifi, quiet by 9pm. I've rebooked three trips in a row."</p>
+        <div class="test-who"><div><b>David K.</b><span>Business traveler</span></div><span class="test-trip">Business stay</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="quote">"Booked Magnolia Suite for our anniversary. Called the house directly and Ben remembered us from a stay two years ago. That's the whole reason we come back."</p>
+        <div class="test-who"><div><b>Priya &amp; Sam R.</b><span>Returning guests</span></div><span class="test-trip">Anniversary</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="location" id="location">
+  <div class="wrap loc-grid">
+    <div class="loc-map reveal">
+      <img class="photo" src="images/gallery-firepit.jpg" alt="Hearthstone Guest House with the Blue Ridge foothills in the distance">
+    </div>
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:28px;">
+        <div class="eyebrow">Getting here</div>
+        <h2>Close to everything, quiet from everywhere</h2>
+      </div>
+      <div class="loc-list">
+        <div class="loc-row"><div><b>Downtown Hendersonville</b><span>Shops, restaurants, Main Street</span></div><b class="dist">8 min</b></div>
+        <div class="loc-row"><div><b>Blue Ridge Parkway access</b><span>Scenic overlooks and hiking</span></div><b class="dist">15 min</b></div>
+        <div class="loc-row"><div><b>DuPont State Forest</b><span>Waterfalls and mountain-bike trails</span></div><b class="dist">20 min</b></div>
+        <div class="loc-row"><div><b>Regional business park</b><span>Manufacturing and corporate offices</span></div><b class="dist">10 min</b></div>
+        <div class="loc-row"><div><b>Asheville Regional Airport</b><span>Direct and connecting flights</span></div><b class="dist">25 min</b></div>
+      </div>
+      <div class="loc-addr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><b style="display:block;font-size:14.5px;margin-bottom:2px;">142 Orchard Ridge Lane, Hendersonville, NC 28792</b><span style="font-size:13px;color:var(--charcoal-soft);">Turn-by-turn directions sent after booking</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Good to know</div>
+      <h2>Questions we hear most</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q">What time is check-in and check-out?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Check-in is from 3pm, check-out is 11am. If your travel plans need something earlier or later, call the house — we'll almost always make it work.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you allow pets?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Yes — the Orchard Room and the Bunkhouse are both pet-friendly for well-behaved dogs. Let us know when you book so we can prep the room.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can we book the whole house for a group?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Absolutely. A full buyout reserves all five rooms and the shared common areas, and sleeps up to 18. Popular for reunions, retreats, and wedding parties — reach out and we'll walk you through it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a minimum stay?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Most weekends have a two-night minimum. Weeknight and single-night stays are usually available — ask when you check dates.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's your cancellation policy?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Free cancellation up to 7 days before check-in. Inside 7 days, the first night is charged. We'll always work with you if plans change unexpectedly.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer airport pickup?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>We can arrange a pickup from Asheville Regional Airport for a flat fee, or point you to a reliable local car service. Just ask ahead of your stay.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / INQUIRY FORM ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:0;">
+        <div class="eyebrow" style="color:var(--brass-light);">Reach out</div>
+        <h2>Check availability</h2>
+        <p>Send your dates and we'll confirm by email within a few hours — usually much sooner.</p>
+      </div>
+      <div class="contact-info reveal">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div><b>Call or text</b><span>(828) 555-0142 — 7am to 10pm daily</span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          <div><b>Email</b><span>stay@hearthstoneguesthouse.com</span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Address</b><span>142 Orchard Ridge Lane, Hendersonville, NC 28792</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="inquiryForm">
+        <div class="form-row">
+          <div class="field"><label for="fname">Full name</label><input type="text" id="fname" required></div>
+          <div class="field"><label for="femail">Email</label><input type="email" id="femail" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="fin">Check-in</label><input type="date" id="fin" required></div>
+          <div class="field"><label for="fout">Check-out</label><input type="date" id="fout" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="fguests">Guests</label><select id="fguests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+          <div class="field"><label for="ftrip">Trip type</label>
+            <select id="ftrip">
+              <option>Couple's getaway</option>
+              <option>Family trip</option>
+              <option>Business stay</option>
+              <option>Group / full house</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="fmsg">Message (optional)</label>
+          <textarea id="fmsg" placeholder="Tell us about your trip, room preference, or anything we should know."></textarea>
+        </div>
+        <span class="error-text" id="formError">Add your name, email, and dates so we can check availability.</span>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Send inquiry</button>
+        <p class="form-note">No payment required to inquire — we'll confirm details before anything is charged.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <h3>Inquiry sent</h3>
+        <p>Thanks — we'll reply from stay@hearthstoneguesthouse.com within a few hours to confirm your dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="javascript:void(0)" onclick="scrollToId('top')">
+          <svg class="logo-mark" viewBox="0 0 100 100" fill="none" stroke="var(--brass-light)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 52 L50 24 L82 52"/><path d="M26 48 V78 H74 V48"/><path d="M42 78 V56 H58 V78"/>
+          </svg>
+          <span class="logo-text">Hearthstone<span style="color:var(--brass-light)">Guest House</span></span>
+        </a>
+        <p>A five-room guest house in the Blue Ridge foothills, owner-operated since 2014. Booking direct is always the better deal.</p>
+        <div class="foot-social">
+          <a href="javascript:void(0)" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="javascript:void(0)" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="javascript:void(0)" onclick="scrollToId('rooms')">Rooms</a><a href="javascript:void(0)" onclick="scrollToId('amenities')">Amenities</a><a href="javascript:void(0)" onclick="scrollToId('gallery')">Gallery</a><a href="javascript:void(0)" onclick="scrollToId('reviews')">Reviews</a>
+      </div>
+      <div class="foot-col">
+        <h4>Plan a stay</h4>
+        <a href="javascript:void(0)" onclick="scrollToId('location')">Location</a><a href="javascript:void(0)" onclick="scrollToId('faq')">FAQ</a><a href="javascript:void(0)" onclick="scrollToId('contact')">Check availability</a><a href="tel:+18285550142">Call the house</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <p>142 Orchard Ridge Lane<br>Hendersonville, NC 28792</p>
+        <a href="tel:+18285550142">(828) 555-0142</a>
+        <a href="mailto:stay@hearthstoneguesthouse.com">stay@hearthstoneguesthouse.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Hearthstone Guest House. All rights reserved.</span>
+      <span>Website demo — for presentation purposes</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// smooth-scroll helper for internal nav (no page navigation / no link dialogs)
+function scrollToId(id){
+  if(id === 'top'){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  const el = document.getElementById(id);
+  if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+
+// nav scroll state
+const nav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, {passive:true});
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// faq accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  if(item.classList.contains('open')){ a.style.maxHeight = a.scrollHeight + 'px'; }
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => {
+      if(o !== item){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+    });
+    if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
+    else { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+
+// inquiry form (demo only)
+const form = document.getElementById('inquiryForm');
+const errorText = document.getElementById('formError');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const checkin = document.getElementById('fin').value;
+  const checkout = document.getElementById('fout').value;
+  if(!name || !email || !checkin || !checkout){
+    errorText.style.display = 'block';
+    return;
+  }
+  errorText.style.display = 'none';
+  form.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+
+// mobile burger -> simple scroll-to nav fallback
+document.getElementById('burgerBtn').addEventListener('click', () => {
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
